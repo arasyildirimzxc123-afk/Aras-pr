@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: url('https://images.unsplash.com/photo-1620121692029-d088224ddc74?q=80&w=2064&auto=format&fit=crop') no-repeat center center/cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI Variable', sans-serif;
+            overflow: hidden;
+        }
+
+        /* Görev Çubuğu Simgesi */
+        .chrome-launcher {
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .chrome-launcher:active { transform: scale(0.9); }
+
+        /* Windows 11 Tarzı Cam Pencere */
+        .chrome-window {
+            position: absolute;
+            width: 80%;
+            height: 75%;
+            background: rgba(255, 255, 255, 0.7); /* Şeffaf beyaz */
+            backdrop-filter: blur(25px) saturate(180%); /* Cam efekti */
+            -webkit-backdrop-filter: blur(25px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            
+            /* Başlangıç Durumu (Windows 11 Kapalı hali) */
+            display: none;
+            opacity: 0;
+            transform: translateY(30px) scale(0.98); 
+            transition: all 0.3s cubic-bezier(0, 0, 0, 1.0); /* Windows 11 akışkanlığı */
+        }
+
+        /* Açık Durumu */
+        .chrome-window.show {
+            display: flex;
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .header {
+            height: 40px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            padding: 0 15px;
+            box-sizing: border-box;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .controls {
+            display: flex;
+            gap: 15px;
+            margin-left: auto;
+        }
+
+        .close-btn { color: #000; cursor: pointer; font-size: 18px; }
+
+        .content {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+    <img src="https://upload.wikimedia.org/wikipedia/commons/e/e1/Google_Chrome_icon_%28February_2022%29.svg" 
+         class="chrome-launcher" onclick="toggleApp()">
+
+    <div id="win" class="chrome-window">
+        <div class="header">
+            <span style="font-size: 12px; color: #333;">Yeni Sekme - Google Chrome</span>
+            <div class="controls">
+                <span onclick="toggleApp()" class="close-btn">✕</span>
+            </div>
+        </div>
+        <div class="content">
+            <h2>Google Chrome</h2>
+        </div>
+    </div>
+
+    <script>
+        function toggleApp() {
+            const win = document.getElementById('win');
+            if (win.style.display === 'none' || win.style.display === '') {
+                win.style.display = 'flex';
+                // Reflow için kısa bekleme
+                setTimeout(() => win.classList.add('show'), 10);
+            } else {
+                win.classList.remove('show');
+                setTimeout(() => win.style.display = 'none', 300);
+            }
+        }
+    </script>
+</body>
+</html>
